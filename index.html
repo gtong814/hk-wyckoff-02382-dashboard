@@ -1,1 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>舜宇光學科技 (02382.HK)｜威科夫 × 籌碼雙軌儀表板</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --panel: #121826;
+      --panel-2: #182133;
+      --border: #27354f;
+      --text: #e6edf7;
+      --muted: #94a3b8;
+      --up: #10b981;     /* 港股綠升 */
+      --down: #ef4444;   /* 港股紅跌 */
+      --amber: #f59e0b;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+      padding: 20px;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; }
+    .alert-banner {
+      background: rgba(245, 158, 11, 0.11);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      border-left: 5px solid var(--amber);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .alert-title { font-weight: 700; color: #fcd34d; }
+    .alert-desc { font-size: 13px; color: var(--text); margin-top: 4px; }
+    .score-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .score-main { flex: 1 1 540px; }
+    .score-label { font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+    .score-verdict { font-size: 16px; font-weight: 700; color: #fde68a; }
+    .score-sub { font-size: 13px; color: var(--text); margin-top: 4px; line-height: 1.5; }
+    .score-box {
+      min-width: 120px;
+      text-align: center;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+    }
+    .score-num { font-size: 38px; font-weight: 800; line-height: 1.05; color: #fcd34d; }
+    .score-unit { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .section-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0; font-size: 20px; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 3px; }
+    .seg-tabs {
+      display: inline-flex;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .seg-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 12px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    th { color: var(--muted); font-weight: 600; background: rgba(24, 33, 51, 0.65); }
+    .stage-name { font-weight: 700; color: var(--text); white-space: nowrap; }
+    .zone-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .zone-red { color: #fca5a5; background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.45); }
+    .zone-amber { color: #fcd34d; background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.45); }
+    .zone-blue { color: #7dd3fc; background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.45); }
+    .zone-green { color: #6ee7b7; background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.45); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+    }
+    .pill.amber { color: #fcd34d; border-color: rgba(245, 158, 11, 0.5); }
+    .pill.red { color: #fca5a5; border-color: rgba(239, 68, 68, 0.5); }
+    .pill.up { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.5); }
+    .pos { color: var(--up); font-weight: 600; }
+    .neg { color: var(--down); font-weight: 600; }
+    .warn { color: var(--amber); font-weight: 600; }
+    .sim-row { margin-bottom: 12px; }
+    .sim-row label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+    input[type="range"] { width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="alert-banner">
+      <div>
+        <div id="alertTitle" class="alert-title">籌碼資料缺口警示（載入中...）</div>
+        <div id="alertDesc" class="alert-desc">正在讀取 ./data/fundflow_5_20_50.json ...</div>
+      </div>
+      <span class="pill amber">PHASE C → D 待籌碼確認</span>
+    </div>
+
+    <div class="score-card">
+      <div class="score-main">
+        <div class="score-label">威科夫 × 籌碼共振評分</div>
+        <div class="score-verdict">● 中性觀望：維持 Phase C 區間拉鋸</div>
+        <div class="score-sub">
+          尚未出現放量 SOS 與籌碼共振。建議嚴守區間紀律，等待突破 73.1 或回測 63.0 邊界再動作。
+        </div>
+      </div>
+      <div class="score-box">
+        <div id="resonanceScore" class="score-num">57</div>
+        <div class="score-unit">共振分數 / 100</div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-head">
+        <div>
+          <h1>威科夫（Wyckoff）結構階段拆解</h1>
+          <div id="stageSubtitle" class="sub">切換檢視週線大週期演變與日線關鍵價位帶</div>
+        </div>
+        <div class="seg-tabs" role="tablist" aria-label="週期切換">
+          <button id="tabDaily" class="seg-btn active" onclick="switchStageTab('D')">日線價位帶 (Phase C→D)</button>
+          <button id="tabWeekly" class="seg-btn" onclick="switchStageTab('W')">週線階段 (2021–2026)</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th id="col1">結構階段 / 事件</th>
+              <th id="col2">對應價位帶 (HKD)</th>
+              <th id="col3">形態與量價特徵</th>
+              <th id="col4">威科夫意義</th>
+            </tr>
+          </thead>
+          <tbody id="stageTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="section-card" style="margin-bottom:0;">
+        <div class="section-head">
+          <div>
+            <div style="font-weight:700;font-size:15px;">02382.HK 結構與關鍵價位參考</div>
+            <div class="sub">綠升紅跌港股配色｜標註 SOS 阻力與 Spring 防守線</div>
+          </div>
+        </div>
+        <canvas id="priceChart" height="125"></canvas>
+      </div>
+
+      <div class="section-card" style="margin-bottom:0;">
+        <div style="font-weight:700;font-size:15px;margin-bottom:10px;">共振分數即時微調器</div>
+        <div class="sim-row">
+          <label><span>北水 5D/20D 淨流向</span><span id="vNorth">0</span></label>
+          <input id="sNorth" type="range" min="-100" max="100" value="0" oninput="syncScore()" />
+        </div>
+        <div class="sim-row">
+          <label><span>CCASS 集中度變化</span><span id="vCcass">0</span></label>
+          <input id="sCcass" type="range" min="-100" max="100" value="0" oninput="syncScore()" />
+        </div>
+        <div class="sim-row">
+          <label><span>沽空壓力／回補動能</span><span id="vShort">0</span></label>
+          <input id="sShort" type="range" min="-100" max="100" value="0" oninput="syncScore()" />
+        </div>
+        <div id="simNote" class="sub" style="color:var(--text);">基準分：57（缺 20D/50D 與 02382 籌碼時建議維持中性）</div>
+      </div>
+    </div>
+
+    <div class="section-card" style="margin-top:16px;">
+      <div style="font-weight:700;font-size:15px;margin-bottom:10px;">同快照重點標的 5D 資金流對照</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>代碼</th>
+              <th>名稱</th>
+              <th>板塊</th>
+              <th>現價</th>
+              <th>North 5D</th>
+              <th>CCASS 5D</th>
+              <th>狀態</th>
+            </tr>
+          </thead>
+          <tbody id="peerTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BASE_RESONANCE_SCORE = 57;
+
+    const STAGE_DATA = {
+      D: {
+        subtitle: "切換檢視週線大週期演變與日線關鍵價位帶",
+        headers: ["結構階段 / 事件", "對應價位帶 (HKD)", "形態與量價特徵", "威科夫意義"],
+        rows: [
+          {
+            stage: "AR / 上沿派發測試 (UT)",
+            zone: "73.0 – 85.0",
+            zoneClass: "zone-red",
+            feature: "2026 年中曾放量上攻至約 80+ 港元，但隨後出現長上影與持續回落，未能站穩長期阻力帶。",
+            meaning: "顯示上方仍有機構獲利盤與解套供應 (Supply)，尚未具備直接展開主升段的條件。"
+          },
+          {
+            stage: "次級回測 (ST) 與潛在 Spring 區",
+            zone: "58.0 – 63.5",
+            zoneClass: "zone-red",
+            feature: "2026 下半年回調至 60 港元附近時下跌斜率放緩，12 月中旬下探 63.05 港元後迅速拉回。",
+            meaning: "典型的 Terminal Shakeout / Spring 測試——向下掃清止損盤後未能引發恐慌殺跌，下方承接意願強。"
+          },
+          {
+            stage: "當前位置 (LPS / 均線糾纏區)",
+            zone: "64.3 – 67.3",
+            zoneClass: "zone-blue",
+            feature: "現價 66.45 HKD，於 20 日與 50 日均線附近反覆拉鋸，波幅收窄（VCP 收斂特徵）。",
+            meaning: "處於 Last Point of Support（最後支撐點，LPS）孕育階段，浮動供應正在被消化。"
+          },
+          {
+            stage: "關鍵強勢訊號 (SOS 觸發位)",
+            zone: "70.0 – 73.1",
+            zoneClass: "zone-green",
+            feature: "需出現「長陽線 + 成交量放大至 20 日均量 1.5 倍以上」向上突破近期箱體上沿。",
+            meaning: "只有確認 Sign of Strength (SOS) 並伴隨縮量回踩（BU / LPS），才算正式跨入 Phase D 主升段。"
+          }
+        ]
+      },
+      W: {
+        subtitle: "2021–2026 週線大週期：派發 → 下跌 → 長週期吸籌/再吸籌",
+        headers: ["週線階段", "參考區間 (HKD)", "週線量價摘要", "結構定位"],
+        rows: [
+          {
+            stage: "派發頂部 (Distribution)",
+            zone: "200.0 – 240.0+",
+            zoneClass: "zone-red",
+            feature: "2021 年中至年底反覆衝高後轉弱，2022 年初失守均線帶。",
+            meaning: "長期派發完成，進入 Markdown 主跌段。"
+          },
+          {
+            stage: "下跌趨勢 (Markdown)",
+            zone: "50.0 – 160.0",
+            zoneClass: "zone-amber",
+            feature: "2022–2024 年初沿下降均線帶走低，多次弱反彈失敗。",
+            meaning: "供給主導，需等待賣壓竭盡。"
+          },
+          {
+            stage: "吸籌與再吸籌 (Accumulation)",
+            zone: "55.0 – 90.0",
+            zoneClass: "zone-blue",
+            feature: "2024 年中至 2026 年底底部箱體拉鋸，多次回測守穩。",
+            meaning: "等待放量突破 73.1 確認轉入 Markup。"
+          }
+        ]
+      }
+    };
+
+    function switchStageTab(tf) {
+      document.getElementById("tabDaily").classList.toggle("active", tf === "D");
+      document.getElementById("tabWeekly").classList.toggle("active", tf === "W");
+      const cfg = STAGE_DATA[tf];
+      document.getElementById("stageSubtitle").textContent = cfg.subtitle;
+      document.getElementById("col1").textContent = cfg.headers[0];
+      document.getElementById("col2").textContent = cfg.headers[1];
+      document.getElementById("col3").textContent = cfg.headers[2];
+      document.getElementById("col4").textContent = cfg.headers[3];
+
+      const tbody = document.getElementById("stageTableBody");
+      tbody.innerHTML = "";
+      cfg.rows.forEach(r => {
+        tbody.insertAdjacentHTML("beforeend", `
+          <tr>
+            <td class="stage-name">${r.stage}</td>
+            <td><span class="zone-pill ${r.zoneClass}">${r.zone}</span></td>
+            <td>${r.feature}</td>
+            <td>${r.meaning}</td>
+          </tr>
+        `);
+      });
+    }
+
+    const ctx = document.getElementById("priceChart").getContext("2d");
+    const chart = new Chart(ctx, {
+      type: "line",
+      data: {
+        labels: ["T-6", "T-5", "T-4", "T-3", "T-2", "T-1", "最新"],
+        datasets: [
+          { label: "02382 價格", data: [64.2, 63.1, 65.0, 66.8, 67.1, 66.45, 66.15], borderColor: "#38bdf8", tension: 0.25 },
+          { label: "SOS 阻力 (73.1)", data: Array(7).fill(73.1), borderColor: "#10b981", borderDash: [6, 4], pointRadius: 0 },
+          { label: "Spring 防守 (63.0)", data: Array(7).fill(63.0), borderColor: "#f59e0b", borderDash: [6, 4], pointRadius: 0 }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { labels: { color: "#e6edf7" } } },
+        scales: {
+          x: { ticks: { color: "#94a3b8" }, grid: { color: "#1e293b" } },
+          y: { ticks: { color: "#94a3b8" }, grid: { color: "#1e293b" } }
+        }
+      }
+    });
+
+    function syncScore() {
+      const n = Number(document.getElementById("sNorth").value);
+      const c = Number(document.getElementById("sCcass").value);
+      const s = Number(document.getElementById("sShort").value);
+      document.getElementById("vNorth").textContent = n;
+      document.getElementById("vCcass").textContent = c;
+      document.getElementById("vShort").textContent = s;
+
+      const score = Math.max(0, Math.min(100, Math.round(BASE_RESONANCE_SCORE + n * 0.15 + c * 0.15 + s * 0.1)));
+      document.getElementById("resonanceScore").textContent = score;
+      document.getElementById("simNote").textContent =
+        `目前模擬分數：${score} / 100（基準 57；缺 20D/50D 與 02382 籌碼時建議維持中性）`;
+    }
+
+    const FALLBACK = {
+      updated_at: "2026-12-30 10:18 HKT (ccass:2026-12-29)",
+      rows: [
+        { code: "02382", name: "舜宇光學科技", sector: "感測器", price: 66.15, north_5d: null, ccass_5d: null, flow_persistence: "數據不足" },
+        { code: "00700", name: "騰訊控股", sector: "科技互聯網", price: 350.60, north_5d: 364.21, ccass_5d: 18.63, flow_persistence: "短線回流" },
+        { code: "09880", name: "優必選", sector: "本體", price: 68.35, north_5d: 1.24, ccass_5d: -2.25, flow_persistence: "弱勢流出" },
+        { code: "02276", name: "康耐特光學", sector: "光學/科技", price: 33.88, north_5d: -109.96, ccass_5d: -333.44, flow_persistence: "弱勢流出" }
+      ]
+    };
+
+    function renderFundflow(payload) {
+      const rows = Array.isArray(payload.rows) ? payload.rows : [];
+      const target = rows.find(r => String(r.code).padStart(5, "0") === "02382") || FALLBACK.rows[0];
+      document.getElementById("alertTitle").textContent = `籌碼資料缺口警示（快照：${payload.updated_at || "未知"}）`;
+      document.getElementById("alertDesc").innerHTML =
+        `<strong>02382 舜宇光學科技</strong>（板塊：${target.sector || "感測器"}，現價 ${Number(target.price ?? 66.15).toFixed(2)}）目前 <code>north_5d</code>、<code>ccass_5d</code> 與 20D/50D 皆為 <code>null</code>（${target.flow_persistence || "數據不足"}）。`;
+
+      const focus = ["02382", "00700", "09880", "09988", "09660", "02276"];
+      const list = focus.map(c => rows.find(r => String(r.code).padStart(5, "0") === c)).filter(Boolean);
+      const tbody = document.getElementById("peerTableBody");
+      tbody.innerHTML = "";
+      (list.length ? list : FALLBACK.rows).forEach(p => {
+        const fmt = v => (v === null || v === undefined)
+          ? '<span class="warn">null</span>'
+          : `<span class="${Number(v) >= 0 ? "pos" : "neg"}">${Number(v) > 0 ? "+" : ""}${Number(v).toFixed(2)}</span>`;
+        const status = p.flow_persistence || p.rotation_phase || "待觀察";
+        const cls = status.includes("流入") || status.includes("回流") ? "up" : (status.includes("流出") ? "red" : "amber");
+        tbody.insertAdjacentHTML("beforeend", `
+          <tr>
+            <td>${String(p.code).padStart(5, "0")}</td>
+            <td>${p.name || "-"}</td>
+            <td>${p.sector || "-"}</td>
+            <td>${Number(p.price ?? 0).toFixed(2)}</td>
+            <td>${fmt(p.north_5d)}</td>
+            <td>${fmt(p.ccass_5d)}</td>
+            <td><span class="pill ${cls}">${status}</span></td>
+          </tr>
+        `);
+      });
+    }
+
+    async function init() {
+      switchStageTab("D");
+      syncScore();
+      try {
+        const res = await fetch("./data/fundflow_5_20_50.json", { cache: "no-store" });
+        if (!res.ok) throw new Error(res.status);
+        renderFundflow(await res.json());
+      } catch (_) {
+        renderFundflow(FALLBACK);
+      }
+    }
+    init();
+  </script>
+</body>
+</html>
 
