@@ -4,13 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>舜宇光學科技 (02382.HK) | 威科夫 × 籌碼雙軌分析儀表板</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-    <!-- Chart.js Annotation Plugin -->
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
-    <!-- Google Fonts: Inter & Noto Sans TC -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -42,30 +38,26 @@
         }
     </script>
     <style>
-        body {
-            background-color: #0b0f19;
-            color: #e2e8f0;
-        }
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0b0f19;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1e293b;
-            border-radius: 3px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #334155;
-        }
+        body { background-color: #0b0f19; color: #e2e8f0; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0b0f19; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
     </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
-
-    <!-- Top Container -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- 籌碼缺口警示橫幅 -->
+        <div id="alertBanner" class="bg-amber-500/10 border border-amber-500/40 border-l-4 border-l-hk-amber rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+                <div id="alertTitle" class="text-sm font-bold text-hk-amber">籌碼資料缺口警示（載入中...）</div>
+                <div id="alertDesc" class="text-xs text-slate-300 mt-1">正在讀取 ./data/fundflow_5_20_50.json ...</div>
+            </div>
+            <span class="px-2.5 py-1 text-xs font-mono font-semibold rounded-full bg-amber-500/15 text-hk-amber border border-amber-500/30 self-start sm:self-auto shrink-0">
+                PHASE C → D 待籌碼確認
+            </span>
+        </div>
 
         <!-- 1. Header Bar -->
         <header class="bg-terminal-card border border-terminal-border rounded-2xl p-5 sm:p-6 shadow-xl">
@@ -90,7 +82,6 @@
                     </p>
                 </div>
 
-                <!-- Price Block -->
                 <div class="flex items-center lg:items-end lg:flex-col justify-between border-t lg:border-t-0 border-terminal-border pt-4 lg:pt-0">
                     <div class="text-xs text-slate-400 uppercase tracking-wider mb-0.5">最新收盤價 (HKD)</div>
                     <div class="flex items-baseline gap-3">
@@ -104,61 +95,44 @@
             </div>
         </header>
 
-        <!-- 2. Interactive Top KPI Cards (4 Cards) -->
+        <!-- 2. KPI Cards -->
         <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <!-- KPI 1 -->
-            <div class="bg-terminal-card hover:bg-terminal-cardHover transition border border-terminal-border rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+            <div class="bg-terminal-card border border-terminal-border rounded-xl p-4 sm:p-5">
                 <div class="flex items-center justify-between mb-3">
                     <span class="text-xs font-medium text-slate-400">當前價位 / 均線區</span>
                     <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-red-500/10 text-hk-down border border-red-500/20">-0.60%</span>
                 </div>
                 <div class="font-mono text-2xl font-bold text-white">66.45 <span class="text-xs font-normal text-slate-400">HKD</span></div>
-                <p class="mt-2 text-xs text-slate-400 leading-relaxed">
-                    處於 <span class="text-slate-200 font-mono">64.34 – 67.32</span> 密集均線糾纏區，波幅收斂（VCP 特徵）。
-                </p>
+                <p class="mt-2 text-xs text-slate-400">處於 <span class="text-slate-200 font-mono">64.34 – 67.32</span> 密集均線糾纏區，波幅收斂（VCP 特徵）。</p>
             </div>
-
-            <!-- KPI 2 -->
-            <div class="bg-terminal-card hover:bg-terminal-cardHover transition border border-terminal-border rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+            <div class="bg-terminal-card border border-terminal-border rounded-xl p-4 sm:p-5">
                 <div class="flex items-center justify-between mb-3">
                     <span class="text-xs font-medium text-slate-400">關鍵 SOS 觸發位</span>
                     <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-hk-up border border-emerald-500/20">向上突破目標</span>
                 </div>
                 <div class="font-mono text-2xl font-bold text-hk-up">70.00 – 73.08</div>
-                <p class="mt-2 text-xs text-slate-400 leading-relaxed">
-                    需伴隨長陽線與 <span class="text-slate-200">1.5x 20日均量</span> 放量站穩，確認轉入 Phase D 主升段。
-                </p>
+                <p class="mt-2 text-xs text-slate-400">需伴隨長陽線與 <span class="text-slate-200">1.5x 20日均量</span> 放量站穩，確認轉入 Phase D 主升段。</p>
             </div>
-
-            <!-- KPI 3 -->
-            <div class="bg-terminal-card hover:bg-terminal-cardHover transition border border-terminal-border rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+            <div class="bg-terminal-card border border-terminal-border rounded-xl p-4 sm:p-5">
                 <div class="flex items-center justify-between mb-3">
                     <span class="text-xs font-medium text-slate-400">防守底線 / Spring 區</span>
                     <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-hk-amber border border-amber-500/20">關鍵支撐</span>
                 </div>
                 <div class="font-mono text-2xl font-bold text-hk-amber">63.00 – 63.50</div>
-                <p class="mt-2 text-xs text-slate-400 leading-relaxed">
-                    12 月中旬下探 <span class="text-slate-200 font-mono">63.05</span> 後迅速收回，失守則需重新評估二次探底風險。
-                </p>
+                <p class="mt-2 text-xs text-slate-400">12 月中旬下探 <span class="text-slate-200 font-mono">63.05</span> 後迅速收回，失守則需重新評估二次探底風險。</p>
             </div>
-
-            <!-- KPI 4 -->
-            <div class="bg-terminal-card hover:bg-terminal-cardHover transition border border-terminal-border rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+            <div class="bg-terminal-card border border-terminal-border rounded-xl p-4 sm:p-5">
                 <div class="flex items-center justify-between mb-3">
-                    <span class="text-xs font-medium text-slate-400">副圖動能指標</span>
-                    <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-sky-500/10 text-sky-400 border border-sky-500/20">零軸上方</span>
+                    <span class="text-xs font-medium text-slate-400">CCASS / 北水狀態</span>
+                    <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-hk-amber border border-amber-500/20">缺口降級</span>
                 </div>
-                <div class="font-mono text-2xl font-bold text-sky-400">0.158</div>
-                <p class="mt-2 text-xs text-slate-400 leading-relaxed">
-                    中期動能溫和修復，但仍低於前期波峰（<span class="text-slate-200 font-mono">0.45 – 0.50</span>），尚未加速。
-                </p>
+                <div id="kpiFlow" class="font-mono text-2xl font-bold text-hk-amber">數據不足</div>
+                <p class="mt-2 text-xs text-slate-400">副圖動能 <span class="font-mono text-sky-400">0.158</span>；待 20D/50D 歷史與 02382 籌碼補齊。</p>
             </div>
         </section>
 
-        <!-- 3. Main Content Grid: Chart + Resonance Simulator -->
+        <!-- 3. Chart + Resonance Simulator -->
         <section class="grid grid-cols-1 xl:grid-cols-12 gap-6">
-
-            <!-- Price & Wyckoff Structure Visualizer (7 cols on XL) -->
             <div class="xl:col-span-7 bg-terminal-card border border-terminal-border rounded-2xl p-5 flex flex-col">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                     <div>
@@ -166,21 +140,13 @@
                         <p id="chartSubtitle" class="text-xs text-slate-400 mt-0.5">模擬日線細部結構：2024 SC 築底後之大型再吸籌區間下半部（Phase C → D 邊緣）</p>
                     </div>
                     <div class="inline-flex bg-slate-900 p-1 rounded-lg border border-terminal-border self-start sm:self-auto">
-                        <button id="btnWeekly" onclick="switchChart('weekly')" class="px-3 py-1.5 text-xs font-medium rounded-md text-slate-400 hover:text-white transition">
-                            週線大結構 (2021-2026)
-                        </button>
-                        <button id="btnDaily" onclick="switchChart('daily')" class="px-3 py-1.5 text-xs font-medium rounded-md bg-slate-700 text-white shadow transition">
-                            日線細部結構 (Phase C→D)
-                        </button>
+                        <button id="btnWeekly" onclick="switchChart('weekly')" class="px-3 py-1.5 text-xs font-medium rounded-md text-slate-400 hover:text-white transition">週線大結構 (2021-2026)</button>
+                        <button id="btnDaily" onclick="switchChart('daily')" class="px-3 py-1.5 text-xs font-medium rounded-md bg-slate-700 text-white shadow transition">日線細部結構 (Phase C→D)</button>
                     </div>
                 </div>
-
-                <!-- Chart Container -->
                 <div class="relative flex-1 min-h-[320px] sm:min-h-[370px] w-full">
                     <canvas id="wyckoffChart"></canvas>
                 </div>
-
-                <!-- Legend Pills -->
                 <div class="mt-4 pt-3 border-t border-terminal-border flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-400">
                     <span class="inline-flex items-center gap-1.5"><span class="w-3 h-0.5 bg-hk-up inline-block border-t border-dashed border-hk-up"></span> SOS 阻力/突破位 (73.08)</span>
                     <span class="inline-flex items-center gap-1.5"><span class="w-3 h-2.5 bg-sky-500/20 border border-sky-400/50 rounded-sm inline-block"></span> 均線糾纏區 (64.34–67.32)</span>
@@ -188,7 +154,6 @@
                 </div>
             </div>
 
-            <!-- 4. Interactive CCASS / 北水 / 沽空交叉驗證模擬器 (5 cols on XL) -->
             <div class="xl:col-span-5 bg-terminal-card border border-terminal-border rounded-2xl p-5 flex flex-col justify-between">
                 <div>
                     <div class="flex items-start justify-between gap-2 mb-4">
@@ -198,132 +163,107 @@
                         </div>
                         <button onclick="resetSimulator()" class="text-xs text-slate-400 hover:text-white underline underline-offset-2 transition">重設</button>
                     </div>
-
-                    <!-- Control Groups -->
                     <div class="space-y-4">
-
-                        <!-- Factor 1: 北水席位 -->
                         <div class="space-y-1.5">
                             <div class="flex justify-between text-xs">
                                 <span class="font-medium text-slate-200">1. 北水席位 (A00003 / A00004) 5D/20D</span>
                                 <span id="scoreNorthboundLabel" class="font-mono text-hk-amber">15 / 25</span>
                             </div>
                             <div class="grid grid-cols-3 gap-1.5">
-                                <button type="button" data-group="northbound" data-val="25" onclick="selectFactor(this)" class="sim-btn py-2 px-2 text-xs rounded-lg border border-terminal-border bg-slate-900/60 text-slate-300 hover:border-slate-500 transition">淨流入攀升</button>
-                                <button type="button" data-group="northbound" data-val="15" onclick="selectFactor(this)" class="sim-btn py-2 px-2 text-xs rounded-lg border border-amber-500/50 bg-amber-500/15 text-hk-amber font-medium transition">持平低吸高拋</button>
-                                <button type="button" data-group="northbound" data-val="0" onclick="selectFactor(this)" class="sim-btn py-2 px-2 text-xs rounded-lg border border-terminal-border bg-slate-900/60 text-slate-300 hover:border-slate-500 transition">持續淨流出</button>
+                                <button type="button" data-group="northbound" data-val="25" onclick="selectFactor(this)" class="sim-btn py-2 px-2 text-xs rounded-lg border border-terminal-border bg-slate-900/60 text-slate-300">淨流入攀升</button>
+                                <button type="button" data-group="northbound" data-val="15" onclick="selectFactor(this)" class="sim-btn py-2 px-2 text-xs rounded-lg border border-amber-500/50 bg-amber-500/15 text-hk-amber font-medium">持平低吸高拋</button>
+                                <button type="button" data-group="northbound" data-val="0" onclick="selectFactor(this)" class="sim-btn py-2 px-2 text-xs rounded-lg border border-terminal-border bg-slate-900/60 text-slate-300">持續淨流出</button>
                             </div>
                         </div>
-
-                        <!-- Factor 2: 外資大行集中度 -->
                         <div class="space-y-1.5">
                             <div class="flex justify-between text-xs">
                                 <span class="font-medium text-slate-200">2. 外資大行 (C00019/B01654/B01224) 集中度</span>
                                 <span id="scoreForeignLabel" class="font-mono text-hk-amber">15 / 25</span>
                             </div>
                             <div class="grid grid-cols-3 gap-1.5">
-                                <button type="button" data-group="foreign" data-val="25" onclick="selectFactor(this)" class="sim-btn py-2 px-2 text-xs rounded-lg border border-terminal-border bg-slate-900/60 text-slate-300 hover:border-slate-500 transition">上升回流</button>
-                                <button type="button" data-group="foreign" data-val="15" onclick="selectFactor(this)" class="sim-btn py-2 px-2 text-xs rounded-lg border border-amber-500/50 bg-amber-500/15 text-hk-amber font-medium transition">無明顯方向</button>
-                                <button type="button" data-group="foreign" data-val="0" onclick="selectFactor(this)" class="sim-btn py-2 px-2 text-xs rounded-lg border border-terminal-border bg-slate-900/60 text-slate-300 hover:border-slate-500 transition">大幅減倉派發</button>
+                                <button type="button" data-group="foreign" data-val="25" onclick="selectFactor(this)" class="sim-btn py-2 px-2 text-xs rounded-lg border border-terminal-border bg-slate-900/60 text-slate-300">上升回流</button>
+                                <button type="button" data-group="foreign" data-val="15" onclick="selectFactor(this)" class="sim-btn py-2 px-2 text-xs rounded-lg border border-amber-500/50 bg-amber-500/15 text-hk-amber font-medium">無明顯方向</button>
+                                <button type="button" data-group="foreign" data-val="0" onclick="selectFactor(this)" class="sim-btn py-2 px-2 text-xs rounded-lg border border-terminal-border bg-slate-900/60 text-slate-300">大幅減倉派發</button>
                             </div>
                         </div>
-
-                        <!-- Factor 3: 沽空比率狀態 -->
                         <div class="space-y-1.5">
                             <div class="flex justify-between text-xs">
                                 <span class="font-medium text-slate-200">3. 沽空比率與空頭壓力</span>
                                 <span id="scoreShortLabel" class="font-mono text-hk-amber">12 / 20</span>
                             </div>
                             <div class="grid grid-cols-3 gap-1.5">
-                                <button type="button" data-group="short" data-val="20" onclick="selectFactor(this)" class="sim-btn py-2 px-2 text-xs rounded-lg border border-terminal-border bg-slate-900/60 text-slate-300 hover:border-slate-500 transition">高沽空醞釀回補</button>
-                                <button type="button" data-group="short" data-val="12" onclick="selectFactor(this)" class="sim-btn py-2 px-2 text-xs rounded-lg border border-amber-500/50 bg-amber-500/15 text-hk-amber font-medium transition">正常水平</button>
-                                <button type="button" data-group="short" data-val="0" onclick="selectFactor(this)" class="sim-btn py-2 px-2 text-xs rounded-lg border border-terminal-border bg-slate-900/60 text-slate-300 hover:border-slate-500 transition">空頭急升壓制</button>
+                                <button type="button" data-group="short" data-val="20" onclick="selectFactor(this)" class="sim-btn py-2 px-2 text-xs rounded-lg border border-terminal-border bg-slate-900/60 text-slate-300">高沽空醞釀回補</button>
+                                <button type="button" data-group="short" data-val="12" onclick="selectFactor(this)" class="sim-btn py-2 px-2 text-xs rounded-lg border border-amber-500/50 bg-amber-500/15 text-hk-amber font-medium">正常水平</button>
+                                <button type="button" data-group="short" data-val="0" onclick="selectFactor(this)" class="sim-btn py-2 px-2 text-xs rounded-lg border border-terminal-border bg-slate-900/60 text-slate-300">空頭急升壓制</button>
                             </div>
                         </div>
-
-                        <!-- Factor 4: 量價突破狀態 -->
                         <div class="space-y-1.5">
                             <div class="flex justify-between text-xs">
                                 <span class="font-medium text-slate-200">4. 威科夫量價結構狀態</span>
                                 <span id="scorePriceLabel" class="font-mono text-hk-amber">15 / 30</span>
                             </div>
                             <div class="grid grid-cols-3 gap-1.5">
-                                <button type="button" data-group="price" data-val="30" onclick="selectFactor(this)" class="sim-btn py-2 px-2 text-xs rounded-lg border border-terminal-border bg-slate-900/60 text-slate-300 hover:border-slate-500 transition">放量站穩 73.1</button>
-                                <button type="button" data-group="price" data-val="15" onclick="selectFactor(this)" class="sim-btn py-2 px-2 text-xs rounded-lg border border-amber-500/50 bg-amber-500/15 text-hk-amber font-medium transition">63.5–70 震盪</button>
-                                <button type="button" data-group="price" data-val="0" onclick="selectFactor(this)" class="sim-btn py-2 px-2 text-xs rounded-lg border border-terminal-border bg-slate-900/60 text-slate-300 hover:border-slate-500 transition">跌破 63.0</button>
+                                <button type="button" data-group="price" data-val="30" onclick="selectFactor(this)" class="sim-btn py-2 px-2 text-xs rounded-lg border border-terminal-border bg-slate-900/60 text-slate-300">放量站穩 73.1</button>
+                                <button type="button" data-group="price" data-val="15" onclick="selectFactor(this)" class="sim-btn py-2 px-2 text-xs rounded-lg border border-amber-500/50 bg-amber-500/15 text-hk-amber font-medium">63.5–70 震盪</button>
+                                <button type="button" data-group="price" data-val="0" onclick="selectFactor(this)" class="sim-btn py-2 px-2 text-xs rounded-lg border border-terminal-border bg-slate-900/60 text-slate-300">跌破 63.0</button>
                             </div>
                         </div>
-
                     </div>
                 </div>
 
-                <!-- Score Output Box -->
                 <div class="mt-6 pt-4 border-t border-terminal-border">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-xs font-medium text-slate-400">威科夫 × 籌碼共振評分</span>
                         <span id="totalScore" class="font-mono text-2xl font-bold text-hk-amber">57 <span class="text-xs font-normal text-slate-500">/ 100</span></span>
                     </div>
-                    <!-- Progress bar -->
                     <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-terminal-border mb-3">
                         <div id="scoreBar" class="h-full bg-hk-amber transition-all duration-300 rounded-full" style="width: 57%"></div>
                     </div>
-                    <!-- Dynamic Verdict Badge -->
                     <div id="verdictBox" class="rounded-xl p-3 border border-amber-500/30 bg-amber-500/10 flex items-start gap-2.5">
                         <span id="verdictDot" class="w-2.5 h-2.5 rounded-full bg-hk-amber mt-1 shrink-0"></span>
                         <div>
                             <div id="verdictTitle" class="text-sm font-semibold text-hk-amber">中性觀望：維持 Phase C 區間拉鋸</div>
-                            <p id="verdictDesc" class="text-xs text-slate-300 mt-0.5 leading-relaxed">
-                                尚未出現放量 SOS 與籌碼共振。建議嚴守區間紀律，等待突破 73.1 或回測 63.0 邊界再動作。
-                            </p>
+                            <p id="verdictDesc" class="text-xs text-slate-300 mt-0.5 leading-relaxed">尚未出現放量 SOS 與籌碼共振。建議嚴守區間紀律，等待突破 73.1 或回測 63.0 邊界再動作。</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 5. Wyckoff Structural Breakdown Table (Tabs) -->
-        <section class="bg-terminal-card border border-terminal-border rounded-2xl p-5">
+        <!-- 4. 威科夫（Wyckoff）結構階段拆解 -->
+        <section id="wyckoff-stages" class="bg-terminal-card border border-terminal-border rounded-2xl p-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                 <div>
                     <h2 class="text-base sm:text-lg font-semibold text-white">威科夫（Wyckoff）結構階段拆解</h2>
-                    <p class="text-xs text-slate-400 mt-0.5">切換檢視週線大週期演變與日線關鍵價位帶</p>
+                    <p id="stageSubtitle" class="text-xs text-slate-400 mt-0.5">切換檢視週線大週期演變與日線關鍵價位帶</p>
                 </div>
                 <div class="inline-flex bg-slate-900 p-1 rounded-lg border border-terminal-border self-start sm:self-auto">
-                    <button id="tabDaily" onclick="switchTable('daily')" class="px-3 py-1.5 text-xs font-medium rounded-md bg-slate-700 text-white shadow transition">
-                        日線價位帶 (Phase C→D)
-                    </button>
-                    <button id="tabWeekly" onclick="switchTable('weekly')" class="px-3 py-1.5 text-xs font-medium rounded-md text-slate-400 hover:text-white transition">
-                        週線階段 (2021–2026)
-                    </button>
+                    <button id="tabDaily" onclick="switchTable('daily')" class="px-3 py-1.5 text-xs font-medium rounded-md bg-slate-700 text-white shadow transition">日線價位帶 (Phase C→D)</button>
+                    <button id="tabWeekly" onclick="switchTable('weekly')" class="px-3 py-1.5 text-xs font-medium rounded-md text-slate-400 hover:text-white transition">週線階段 (2021–2026)</button>
                 </div>
             </div>
-
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="border-b border-terminal-border text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                            <th class="py-3 px-4 min-w-[180px]">結構階段 / 事件</th>
-                            <th class="py-3 px-4 min-w-[140px]">對應價位帶 (HKD)</th>
-                            <th class="py-3 px-4 min-w-[260px]">形態與量價特徵</th>
-                            <th class="py-3 px-4 min-w-[260px]">威科夫意義</th>
+                            <th id="th1" class="py-3 px-4 min-w-[180px]">結構階段 / 事件</th>
+                            <th id="th2" class="py-3 px-4 min-w-[140px]">對應價位帶 (HKD)</th>
+                            <th id="th3" class="py-3 px-4 min-w-[260px]">形態與量價特徵</th>
+                            <th id="th4" class="py-3 px-4 min-w-[260px]">威科夫意義</th>
                         </tr>
                     </thead>
-                    <tbody id="tableBody" class="divide-y divide-terminal-border/70 text-sm">
-                        <!-- Injected by JS -->
-                    </tbody>
+                    <tbody id="tableBody" class="divide-y divide-terminal-border/70 text-sm"></tbody>
                 </table>
             </div>
         </section>
 
-        <!-- 6. Action Execution Matrix (3 Cards) -->
-        <section>
+        <!-- 5. Action Execution Matrix (3 Cards) -->
+        <section id="action-execution-matrix">
             <div class="mb-3">
                 <h2 class="text-base sm:text-lg font-semibold text-white">三種情境操作執行清單（Action Execution Matrix）</h2>
                 <p class="text-xs text-slate-400 mt-0.5">結合價格結構、均線動能與 CCASS / 北水條件的紀律化應對</p>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-
-                <!-- Scenario 1: Phase D Confirmed (Green) -->
                 <div class="bg-terminal-card border border-emerald-500/40 rounded-2xl p-5 flex flex-col gap-4 relative overflow-hidden">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-hk-up"></div>
                     <div class="flex items-center justify-between">
@@ -346,7 +286,6 @@
                     </div>
                 </div>
 
-                <!-- Scenario 2: Phase C Consolidation (Amber) -->
                 <div class="bg-terminal-card border border-amber-500/40 rounded-2xl p-5 flex flex-col gap-4 relative overflow-hidden">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-hk-amber"></div>
                     <div class="flex items-center justify-between">
@@ -369,7 +308,6 @@
                     </div>
                 </div>
 
-                <!-- Scenario 3: Structure Broken (Red) -->
                 <div class="bg-terminal-card border border-red-500/40 rounded-2xl p-5 flex flex-col gap-4 relative overflow-hidden">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-hk-down"></div>
                     <div class="flex items-center justify-between">
@@ -391,128 +329,79 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </section>
 
-        <!-- Footer Disclaimer -->
+        <!-- 6. 僅保留 02382 快照摘要 -->
+        <section class="bg-terminal-card border border-terminal-border rounded-2xl p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h2 class="text-base sm:text-lg font-semibold text-white">02382 舜宇光學科技｜最新快照籌碼摘要</h2>
+                <span id="snapshotStamp" class="text-xs font-mono text-slate-400"></span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+                <div class="bg-slate-900/70 border border-terminal-border rounded-xl p-3">
+                    <div class="text-slate-400">板塊歸類</div>
+                    <div id="snapSector" class="font-mono text-sm font-semibold text-white mt-1">感測器</div>
+                </div>
+                <div class="bg-slate-900/70 border border-terminal-border rounded-xl p-3">
+                    <div class="text-slate-400">JSON 現價</div>
+                    <div id="snapPrice" class="font-mono text-sm font-semibold text-white mt-1">66.15</div>
+                </div>
+                <div class="bg-slate-900/70 border border-terminal-border rounded-xl p-3">
+                    <div class="text-slate-400">North 5D</div>
+                    <div id="snapNorth5d" class="font-mono text-sm font-semibold text-hk-amber mt-1">null</div>
+                </div>
+                <div class="bg-slate-900/70 border border-terminal-border rounded-xl p-3">
+                    <div class="text-slate-400">CCASS 5D</div>
+                    <div id="snapCcass5d" class="font-mono text-sm font-semibold text-hk-amber mt-1">null</div>
+                </div>
+                <div class="bg-slate-900/70 border border-terminal-border rounded-xl p-3 col-span-2 sm:col-span-1">
+                    <div class="text-slate-400">狀態</div>
+                    <div id="snapStatus" class="font-mono text-sm font-semibold text-hk-amber mt-1">數據不足</div>
+                </div>
+            </div>
+        </section>
+
         <footer class="text-center text-xs text-slate-500 pt-2 pb-6">
             免責聲明：本儀表板僅為基於威科夫（Wyckoff）理論與籌碼分析邏輯之教學與研究視覺化展示，不構成任何投資建議。港股價格顏色採綠升紅跌習慣。
         </footer>
-
     </div>
 
-    <!-- JavaScript Logic -->
     <script>
-        let wyckoffChart = null;
+        if (window['chartjs-plugin-annotation'] && window.Chart) {
+            Chart.register(window['chartjs-plugin-annotation']);
+        }
 
+        let wyckoffChart = null;
         const dailyData = {
             labels: ['2024/Q1 SC', '2024/Q3', '2025/Q1 AR', '2025/Q3', '2026/Q1', '2026/Q2 UT', '2026/Q3', '2026/11 ST', '2026/12中 Spring', '2026/12/30 現價'],
             values: [45.0, 56.5, 78.0, 68.5, 72.0, 85.0, 71.5, 65.8, 63.05, 66.45],
             subtitle: '模擬日線細部結構：2024 SC 築底後之大型再吸籌區間下半部（Phase C → D 邊緣）',
             annotations: {
-                sosLine: {
-                    type: 'line',
-                    yMin: 73.08,
-                    yMax: 73.08,
-                    borderColor: '#10b981',
-                    borderWidth: 1.5,
-                    borderDash: [6, 4],
-                    label: {
-                        display: true,
-                        content: 'SOS 突破阻力 73.08',
-                        position: 'end',
-                        backgroundColor: 'rgba(16, 185, 129, 0.18)',
-                        color: '#10b981',
-                        font: { size: 11, family: 'Inter, Noto Sans TC' }
-                    }
-                },
-                maBox: {
-                    type: 'box',
-                    yMin: 64.34,
-                    yMax: 67.32,
-                    backgroundColor: 'rgba(56, 189, 248, 0.12)',
-                    borderColor: 'rgba(56, 189, 248, 0.35)',
-                    borderWidth: 1,
-                    label: {
-                        display: true,
-                        content: '均線糾纏區 (64.34–67.32)',
-                        position: 'start',
-                        color: '#7dd3fc',
-                        font: { size: 10, family: 'Inter, Noto Sans TC' }
-                    }
-                },
-                springLine: {
-                    type: 'line',
-                    yMin: 63.00,
-                    yMax: 63.00,
-                    borderColor: '#ef4444',
-                    borderWidth: 1.5,
-                    borderDash: [5, 4],
-                    label: {
-                        display: true,
-                        content: 'Spring 防守底線 63.00',
-                        position: 'end',
-                        backgroundColor: 'rgba(239, 68, 68, 0.18)',
-                        color: '#ef4444',
-                        font: { size: 11, family: 'Inter, Noto Sans TC' }
-                    }
-                }
+                sosLine: { type: 'line', yMin: 73.08, yMax: 73.08, borderColor: '#10b981', borderWidth: 1.5, borderDash: [6, 4] },
+                maBox: { type: 'box', yMin: 64.34, yMax: 67.32, backgroundColor: 'rgba(56, 189, 248, 0.12)', borderColor: 'rgba(56, 189, 248, 0.35)', borderWidth: 1 },
+                springLine: { type: 'line', yMin: 63.00, yMax: 63.00, borderColor: '#ef4444', borderWidth: 1.5, borderDash: [5, 4] }
             }
         };
-
         const weeklyData = {
             labels: ['2021/H1', '2021/H2 頂部', '2022/H1', '2022/H2', '2023/H1', '2023/H2', '2024/Q1 SC', '2025/H1', '2026/H1', '2026/12 現價'],
             values: [205, 245, 130, 95, 88, 65, 45, 78, 84, 66.45],
             subtitle: '週線大結構（2021–2026）：完整派發頂部 → 長期下跌 → 2024–2026 底部吸籌與再吸籌區',
             annotations: {
-                sosLine: {
-                    type: 'line',
-                    yMin: 73.08,
-                    yMax: 73.08,
-                    borderColor: '#10b981',
-                    borderWidth: 1.5,
-                    borderDash: [6, 4],
-                    label: {
-                        display: true,
-                        content: '區間上沿/SOS 73.08',
-                        position: 'end',
-                        backgroundColor: 'rgba(16, 185, 129, 0.18)',
-                        color: '#10b981',
-                        font: { size: 11 }
-                    }
-                },
-                springLine: {
-                    type: 'line',
-                    yMin: 45,
-                    yMax: 45,
-                    borderColor: '#f59e0b',
-                    borderWidth: 1,
-                    borderDash: [4, 4],
-                    label: {
-                        display: true,
-                        content: '2024 SC 低點 ~45',
-                        position: 'start',
-                        backgroundColor: 'rgba(245, 158, 11, 0.15)',
-                        color: '#f59e0b',
-                        font: { size: 11 }
-                    }
-                }
+                sosLine: { type: 'line', yMin: 73.08, yMax: 73.08, borderColor: '#10b981', borderWidth: 1.5, borderDash: [6, 4] },
+                springLine: { type: 'line', yMin: 45, yMax: 45, borderColor: '#f59e0b', borderWidth: 1, borderDash: [4, 4] }
             }
         };
 
         function initChart(mode) {
-            const ctx = document.getElementById('wyckoffChart').getContext('2d');
+            const canvas = document.getElementById('wyckoffChart');
+            if (!canvas || typeof Chart === 'undefined') return;
+            const ctx = canvas.getContext('2d');
             const configData = mode === 'weekly' ? weeklyData : dailyData;
-
-            if (wyckoffChart) {
-                wyckoffChart.destroy();
-            }
-
+            if (wyckoffChart) wyckoffChart.destroy();
             const gradient = ctx.createLinearGradient(0, 0, 0, 350);
             gradient.addColorStop(0, 'rgba(16, 185, 129, 0.25)');
             gradient.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
-
             wyckoffChart = new Chart(ctx, {
                 type: 'line',
                 data: {
@@ -525,11 +414,10 @@
                         borderWidth: 2.5,
                         fill: true,
                         tension: 0.28,
-                        pointRadius: (ctx) => ctx.dataIndex === configData.values.length - 1 ? 6 : 3,
-                        pointBackgroundColor: (ctx) => ctx.dataIndex === configData.values.length - 1 ? '#ef4444' : '#10b981',
+                        pointRadius: (c) => c.dataIndex === configData.values.length - 1 ? 6 : 3,
+                        pointBackgroundColor: (c) => c.dataIndex === configData.values.length - 1 ? '#ef4444' : '#10b981',
                         pointBorderColor: '#0b0f19',
-                        pointBorderWidth: 2,
-                        pointHoverRadius: 7
+                        pointBorderWidth: 2
                     }]
                 },
                 options: {
@@ -537,129 +425,68 @@
                     maintainAspectRatio: false,
                     interaction: { mode: 'index', intersect: false },
                     plugins: {
-                        legend: {
-                            display: true,
-                            labels: { color: '#cbd5e1', font: { size: 11, family: 'Inter, Noto Sans TC' } }
-                        },
-                        tooltip: {
-                            backgroundColor: '#0f172a',
-                            titleColor: '#f8fafc',
-                            bodyColor: '#cbd5e1',
-                            borderColor: '#334155',
-                            borderWidth: 1,
-                            padding: 10
-                        },
-                        annotation: {
-                            annotations: configData.annotations
-                        }
+                        legend: { labels: { color: '#cbd5e1', font: { size: 11 } } },
+                        annotation: { annotations: configData.annotations }
                     },
                     scales: {
-                        x: {
-                            ticks: { color: '#94a3b8', font: { size: 11 } },
-                            grid: { color: 'rgba(30, 41, 59, 0.7)' }
-                        },
-                        y: {
-                            ticks: { color: '#94a3b8', font: { size: 11 } },
-                            grid: { color: 'rgba(30, 41, 59, 0.7)' }
-                        }
+                        x: { ticks: { color: '#94a3b8', font: { size: 11 } }, grid: { color: 'rgba(30, 41, 59, 0.7)' } },
+                        y: { ticks: { color: '#94a3b8', font: { size: 11 } }, grid: { color: 'rgba(30, 41, 59, 0.7)' } }
                     }
                 }
             });
-
             document.getElementById('chartSubtitle').textContent = configData.subtitle;
         }
 
         function switchChart(mode) {
             const btnW = document.getElementById('btnWeekly');
             const btnD = document.getElementById('btnDaily');
-            if (mode === 'weekly') {
-                btnW.className = 'px-3 py-1.5 text-xs font-medium rounded-md bg-slate-700 text-white shadow transition';
-                btnD.className = 'px-3 py-1.5 text-xs font-medium rounded-md text-slate-400 hover:text-white transition';
-            } else {
-                btnD.className = 'px-3 py-1.5 text-xs font-medium rounded-md bg-slate-700 text-white shadow transition';
-                btnW.className = 'px-3 py-1.5 text-xs font-medium rounded-md text-slate-400 hover:text-white transition';
-            }
+            btnW.className = mode === 'weekly' ? 'px-3 py-1.5 text-xs font-medium rounded-md bg-slate-700 text-white shadow transition' : 'px-3 py-1.5 text-xs font-medium rounded-md text-slate-400 hover:text-white transition';
+            btnD.className = mode === 'daily' ? 'px-3 py-1.5 text-xs font-medium rounded-md bg-slate-700 text-white shadow transition' : 'px-3 py-1.5 text-xs font-medium rounded-md text-slate-400 hover:text-white transition';
             initChart(mode);
         }
 
-        const simState = {
-            northbound: 15,
-            foreign: 15,
-            short: 12,
-            price: 15
-        };
-
-        const simMax = {
-            northbound: 25,
-            foreign: 25,
-            short: 20,
-            price: 30
-        };
+        const simState = { northbound: 15, foreign: 15, short: 12, price: 15 };
+        const simMax = { northbound: 25, foreign: 25, short: 20, price: 30 };
 
         function selectFactor(btn) {
             const group = btn.dataset.group;
             const val = Number(btn.dataset.val);
             simState[group] = val;
-
             document.querySelectorAll(`.sim-btn[data-group="${group}"]`).forEach(el => {
-                el.className = 'sim-btn py-2 px-2 text-xs rounded-lg border border-terminal-border bg-slate-900/60 text-slate-300 hover:border-slate-500 transition';
+                el.className = 'sim-btn py-2 px-2 text-xs rounded-lg border border-terminal-border bg-slate-900/60 text-slate-300';
             });
-
-            if (val === simMax[group]) {
-                btn.className = 'sim-btn py-2 px-2 text-xs rounded-lg border border-emerald-500/60 bg-emerald-500/15 text-hk-up font-medium transition';
-            } else if (val === 0) {
-                btn.className = 'sim-btn py-2 px-2 text-xs rounded-lg border border-red-500/60 bg-red-500/15 text-hk-down font-medium transition';
-            } else {
-                btn.className = 'sim-btn py-2 px-2 text-xs rounded-lg border border-amber-500/50 bg-amber-500/15 text-hk-amber font-medium transition';
-            }
-
+            btn.className = val === simMax[group]
+                ? 'sim-btn py-2 px-2 text-xs rounded-lg border border-emerald-500/60 bg-emerald-500/15 text-hk-up font-medium'
+                : val === 0
+                    ? 'sim-btn py-2 px-2 text-xs rounded-lg border border-red-500/60 bg-red-500/15 text-hk-down font-medium'
+                    : 'sim-btn py-2 px-2 text-xs rounded-lg border border-amber-500/50 bg-amber-500/15 text-hk-amber font-medium';
             updateSimulatorUI();
         }
 
         function updateSimulatorUI() {
-            const updateLabel = (id, val, max) => {
+            const setLbl = (id, v, m) => {
                 const el = document.getElementById(id);
-                el.textContent = `${val} / ${max}`;
-                el.className = 'font-mono ' + (val === max ? 'text-hk-up' : val === 0 ? 'text-hk-down' : 'text-hk-amber');
+                el.textContent = `${v} / ${m}`;
+                el.className = 'font-mono ' + (v === m ? 'text-hk-up' : v === 0 ? 'text-hk-down' : 'text-hk-amber');
             };
-
-            updateLabel('scoreNorthboundLabel', simState.northbound, simMax.northbound);
-            updateLabel('scoreForeignLabel', simState.foreign, simMax.foreign);
-            updateLabel('scoreShortLabel', simState.short, simMax.short);
-            updateLabel('scorePriceLabel', simState.price, simMax.price);
-
+            setLbl('scoreNorthboundLabel', simState.northbound, simMax.northbound);
+            setLbl('scoreForeignLabel', simState.foreign, simMax.foreign);
+            setLbl('scoreShortLabel', simState.short, simMax.short);
+            setLbl('scorePriceLabel', simState.price, simMax.price);
             const total = simState.northbound + simState.foreign + simState.short + simState.price;
-            const totalEl = document.getElementById('totalScore');
-            const barEl = document.getElementById('scoreBar');
-            const boxEl = document.getElementById('verdictBox');
-            const dotEl = document.getElementById('verdictDot');
+            document.getElementById('totalScore').innerHTML = `${total} <span class="text-xs font-normal text-slate-500">/ 100</span>`;
+            document.getElementById('scoreBar').style.width = `${total}%`;
             const titleEl = document.getElementById('verdictTitle');
             const descEl = document.getElementById('verdictDesc');
-
-            totalEl.innerHTML = `${total} <span class="text-xs font-normal text-slate-500">/ 100</span>`;
-            barEl.style.width = `${total}%`;
-
             if (total >= 75) {
-                totalEl.className = 'font-mono text-2xl font-bold text-hk-up';
-                barEl.className = 'h-full bg-hk-up transition-all duration-300 rounded-full';
-                boxEl.className = 'rounded-xl p-3 border border-emerald-500/40 bg-emerald-500/10 flex items-start gap-2.5';
-                dotEl.className = 'w-2.5 h-2.5 rounded-full bg-hk-up mt-1 shrink-0';
                 titleEl.className = 'text-sm font-semibold text-hk-up';
                 titleEl.textContent = '強勢共振：確認跨入 Phase D 主升段';
                 descEl.textContent = '量價突破 73.1 並獲北水、大行席位及空頭回補共振，具備右側順勢跟進條件。';
             } else if (total <= 35) {
-                totalEl.className = 'font-mono text-2xl font-bold text-hk-down';
-                barEl.className = 'h-full bg-hk-down transition-all duration-300 rounded-full';
-                boxEl.className = 'rounded-xl p-3 border border-red-500/40 bg-red-500/10 flex items-start gap-2.5';
-                dotEl.className = 'w-2.5 h-2.5 rounded-full bg-hk-down mt-1 shrink-0';
                 titleEl.className = 'text-sm font-semibold text-hk-down';
                 titleEl.textContent = '結構轉弱：防範跌破 63.0 風險';
                 descEl.textContent = '籌碼與價格同步轉空，建議嚴守止損紀律，等待新的 SC 止跌訊號出現。';
             } else {
-                totalEl.className = 'font-mono text-2xl font-bold text-hk-amber';
-                barEl.className = 'h-full bg-hk-amber transition-all duration-300 rounded-full';
-                boxEl.className = 'rounded-xl p-3 border border-amber-500/30 bg-amber-500/10 flex items-start gap-2.5';
-                dotEl.className = 'w-2.5 h-2.5 rounded-full bg-hk-amber mt-1 shrink-0';
                 titleEl.className = 'text-sm font-semibold text-hk-amber';
                 titleEl.textContent = '中性觀望：維持 Phase C 區間拉鋸';
                 descEl.textContent = '尚未出現放量 SOS 與籌碼共振。建議嚴守區間紀律，等待突破 73.1 或回測 63.0 邊界再動作。';
@@ -668,98 +495,98 @@
 
         function resetSimulator() {
             const defaults = { northbound: 15, foreign: 15, short: 12, price: 15 };
-            Object.entries(defaults).forEach(([group, val]) => {
-                const btn = document.querySelector(`.sim-btn[data-group="${group}"][data-val="${val}"]`);
+            Object.entries(defaults).forEach(([g, v]) => {
+                const btn = document.querySelector(`.sim-btn[data-group="${g}"][data-val="${v}"]`);
                 if (btn) selectFactor(btn);
             });
         }
 
         const tableData = {
-            daily: [
-                {
-                    stage: 'AR / 上沿派發測試 (UT)',
-                    zone: '73.0 – 85.0',
-                    badge: 'bg-amber-500/15 text-hk-amber border-amber-500/30',
-                    feature: '2026 年中曾放量上攻至約 80+ 港元，但隨後出現長上影與持續回落，未能站穩長期阻力帶。',
-                    meaning: '顯示上方仍有機構獲利盤與解套供應（Supply），尚未具備直接展開主升段的條件。'
-                },
-                {
-                    stage: '次級回測 (ST) 與潛在 Spring 區',
-                    zone: '58.0 – 63.5',
-                    badge: 'bg-red-500/15 text-hk-down border-red-500/30',
-                    feature: '2026 下半年回調至 60 港元附近時下跌斜率明顯放緩，12 月中旬下探 63.05 港元後迅速拉回 66 港元上方。',
-                    meaning: '典型的 Terminal Shakeout / Spring 測試——向下掃清止損盤後未能引發恐慌殺跌，反映下方承接意願強。'
-                },
-                {
-                    stage: '當前位置 (LPS / 均線糾纏區)',
-                    zone: '64.3 – 67.3',
-                    badge: 'bg-sky-500/15 text-sky-400 border-sky-500/30',
-                    feature: '現價 66.45 HKD，於 20 日與 50 日均線附近反覆拉鋸，波幅收窄（VCP 收斂特徵）。',
-                    meaning: '處於 Last Point of Support（最後支撐點，LPS）的孕育階段，浮動供應正在被消化。'
-                },
-                {
-                    stage: '關鍵強勢訊號 (SOS 觸發位)',
-                    zone: '70.0 – 73.1',
-                    badge: 'bg-emerald-500/15 text-hk-up border-emerald-500/30',
-                    feature: '需出現「長陽線 + 成交量放大至 20 日均量 1.5 倍以上」向上突破近期箱體上沿。',
-                    meaning: '只有確認 Sign of Strength（SOS）並伴隨縮量回踩（BU / LPS），才算正式由 Phase C 跨入 Phase D 主升段。'
-                }
-            ],
-            weekly: [
-                {
-                    stage: '派發頂部 (Distribution)',
-                    zone: '200.0 – 240.0+',
-                    badge: 'bg-red-500/15 text-hk-down border-red-500/30',
-                    feature: '2021 年中至年底反覆衝高後出現派發跡象，2022 年初失守上方均線帶。',
-                    meaning: '觸發長期轉弱（SOW），進入漫長的 Markdown 下跌趨勢。'
-                },
-                {
-                    stage: '下跌趨勢 (Markdown)',
-                    zone: '50.0 – 160.0',
-                    badge: 'bg-amber-500/15 text-hk-amber border-amber-500/30',
-                    feature: '2022–2024 年初沿下降均線雲帶逐級走低，中間多次弱反彈失敗。',
-                    meaning: '供給持續主導市場，直至 2024 年初探底約 45 港元才逐步減速。'
-                },
-                {
-                    stage: '吸籌與再吸籌 (Accumulation)',
-                    zone: '55.0 – 90.0',
-                    badge: 'bg-sky-500/15 text-sky-400 border-sky-500/30',
-                    feature: '2024 年中至 2026 年底底部箱體反覆換手，多次回測下方支撐均能守穩。',
-                    meaning: '累積足夠時間與籌碼換手（「因」），等待放量突破 73.1 確認走出主升段（「果」）。'
-                }
-            ]
+            daily: {
+                subtitle: '切換檢視週線大週期演變與日線關鍵價位帶',
+                headers: ['結構階段 / 事件', '對應價位帶 (HKD)', '形態與量價特徵', '威科夫意義'],
+                rows: [
+                    { stage: 'AR / 上沿派發測試 (UT)', zone: '73.0 – 85.0', badge: 'bg-amber-500/15 text-hk-amber border-amber-500/30', feature: '2026 年中曾放量上攻至約 80+ 港元，但隨後出現長上影與持續回落，未能站穩長期阻力帶。', meaning: '顯示上方仍有機構獲利盤與解套供應（Supply），尚未具備直接展開主升段的條件。' },
+                    { stage: '次級回測 (ST) 與潛在 Spring 區', zone: '58.0 – 63.5', badge: 'bg-red-500/15 text-hk-down border-red-500/30', feature: '2026 下半年回調至 60 港元附近時下跌斜率明顯放緩，12 月中旬下探 63.05 港元後迅速拉回 66 港元上方。', meaning: '典型的 Terminal Shakeout / Spring 測試——向下掃清止損盤後未能引發恐慌殺跌，下方承接意願強。' },
+                    { stage: '當前位置 (LPS / 均線糾纏區)', zone: '64.3 – 67.3', badge: 'bg-sky-500/15 text-sky-400 border-sky-500/30', feature: '現價 66.45 HKD，於 20 日與 50 日均線附近反覆拉鋸，波幅收窄（VCP 收斂特徵）。', meaning: '處於 Last Point of Support（最後支撐點，LPS）孕育階段，浮動供應正在被消化。' },
+                    { stage: '關鍵強勢訊號 (SOS 觸發位)', zone: '70.0 – 73.1', badge: 'bg-emerald-500/15 text-hk-up border-emerald-500/30', feature: '需出現「長陽線 + 成交量放大至 20 日均量 1.5 倍以上」向上突破近期箱體上沿。', meaning: '只有確認 Sign of Strength（SOS）並伴隨縮量回踩（BU / LPS），才算正式跨入 Phase D 主升段。' }
+                ]
+            },
+            weekly: {
+                subtitle: '2021–2026 週線大週期：派發 → 下跌 → 底部吸籌與再吸籌',
+                headers: ['週線階段', '參考區間 (HKD)', '週線量價摘要', '結構定位'],
+                rows: [
+                    { stage: '派發頂部 (Distribution)', zone: '200.0 – 240.0+', badge: 'bg-red-500/15 text-hk-down border-red-500/30', feature: '2021 年中至年底反覆衝高後出現派發跡象，2022 年初失守上方均線帶。', meaning: '觸發長期轉弱（SOW），進入 Markdown 下跌趨勢。' },
+                    { stage: '下跌趨勢 (Markdown)', zone: '50.0 – 160.0', badge: 'bg-amber-500/15 text-hk-amber border-amber-500/30', feature: '2022–2024 年初沿下降均線雲帶逐級走低，中間多次弱反彈失敗。', meaning: '供給持續主導市場，直至 2024 年初探底約 45 港元才逐步減速。' },
+                    { stage: '吸籌與再吸籌 (Accumulation)', zone: '55.0 – 90.0', badge: 'bg-sky-500/15 text-sky-400 border-sky-500/30', feature: '2024 年中至 2026 年底底部箱體反覆換手，多次回測下方支撐均能守穩。', meaning: '累積時間與換手，等待放量突破 73.1 確認轉入 Markup。' }
+                ]
+            }
         };
 
         function switchTable(mode) {
-            const tabD = document.getElementById('tabDaily');
-            const tabW = document.getElementById('tabWeekly');
-            if (mode === 'weekly') {
-                tabW.className = 'px-3 py-1.5 text-xs font-medium rounded-md bg-slate-700 text-white shadow transition';
-                tabD.className = 'px-3 py-1.5 text-xs font-medium rounded-md text-slate-400 hover:text-white transition';
-            } else {
-                tabD.className = 'px-3 py-1.5 text-xs font-medium rounded-md bg-slate-700 text-white shadow transition';
-                tabW.className = 'px-3 py-1.5 text-xs font-medium rounded-md text-slate-400 hover:text-white transition';
-            }
-
-            const tbody = document.getElementById('tableBody');
-            tbody.innerHTML = tableData[mode].map(row => `
+            const cfg = tableData[mode];
+            document.getElementById('stageSubtitle').textContent = cfg.subtitle;
+            document.getElementById('th1').textContent = cfg.headers[0];
+            document.getElementById('th2').textContent = cfg.headers[1];
+            document.getElementById('th3').textContent = cfg.headers[2];
+            document.getElementById('th4').textContent = cfg.headers[3];
+            document.getElementById('tabDaily').className = mode === 'daily' ? 'px-3 py-1.5 text-xs font-medium rounded-md bg-slate-700 text-white shadow transition' : 'px-3 py-1.5 text-xs font-medium rounded-md text-slate-400 hover:text-white transition';
+            document.getElementById('tabWeekly').className = mode === 'weekly' ? 'px-3 py-1.5 text-xs font-medium rounded-md bg-slate-700 text-white shadow transition' : 'px-3 py-1.5 text-xs font-medium rounded-md text-slate-400 hover:text-white transition';
+            document.getElementById('tableBody').innerHTML = cfg.rows.map(row => `
                 <tr class="hover:bg-slate-800/40 transition">
                     <td class="py-3.5 px-4 font-semibold text-white whitespace-nowrap">${row.stage}</td>
-                    <td class="py-3.5 px-4">
-                        <span class="inline-block font-mono text-xs font-semibold px-2.5 py-1 rounded-full border ${row.badge} whitespace-nowrap">
-                            ${row.zone}
-                        </span>
-                    </td>
+                    <td class="py-3.5 px-4"><span class="inline-block font-mono text-xs font-semibold px-2.5 py-1 rounded-full border ${row.badge} whitespace-nowrap">${row.zone}</span></td>
                     <td class="py-3.5 px-4 text-slate-300 text-xs leading-relaxed">${row.feature}</td>
                     <td class="py-3.5 px-4 text-slate-300 text-xs leading-relaxed">${row.meaning}</td>
                 </tr>
             `).join('');
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
+        const FALLBACK_02382 = {
+            updated_at: '2026-12-30 10:18 HKT (ccass:2026-12-29)',
+            code: '02382',
+            name: '舜宇光學科技',
+            sector: '感測器',
+            price: 66.15,
+            north_5d: null,
+            ccass_5d: null,
+            flow_persistence: '數據不足'
+        };
+
+        function renderSnapshot(payload) {
+            const rows = Array.isArray(payload.rows) ? payload.rows : [];
+            const target = rows.find(r => String(r.code).padStart(5, '0') === '02382') || FALLBACK_02382;
+            const price = Number(target.price ?? 66.15);
+            const fmt = v => (v === null || v === undefined) ? 'null' : `${Number(v) > 0 ? '+' : ''}${Number(v).toFixed(2)}`;
+            const colorCls = v => (v === null || v === undefined) ? 'text-hk-amber' : (Number(v) >= 0 ? 'text-hk-up' : 'text-hk-down');
+
+            document.getElementById('snapshotStamp').textContent = payload.updated_at || FALLBACK_02382.updated_at;
+            document.getElementById('alertTitle').textContent = `籌碼資料缺口警示（快照：${payload.updated_at || FALLBACK_02382.updated_at}）`;
+            document.getElementById('alertDesc').innerHTML = `<strong>02382 舜宇光學科技</strong>（板塊：${target.sector || '感測器'}，JSON 現價 ${price.toFixed(2)}）目前 <code>north_5d</code>、<code>ccass_5d</code> 與 20D/50D 皆為 <code>null</code>（${target.flow_persistence || '數據不足'}）。`;
+            document.getElementById('kpiFlow').textContent = target.flow_persistence || '數據不足';
+
+            document.getElementById('snapSector').textContent = target.sector || '感測器';
+            document.getElementById('snapPrice').textContent = price.toFixed(2);
+            const nEl = document.getElementById('snapNorth5d');
+            nEl.textContent = fmt(target.north_5d);
+            nEl.className = `font-mono text-sm font-semibold mt-1 ${colorCls(target.north_5d)}`;
+            const cEl = document.getElementById('snapCcass5d');
+            cEl.textContent = fmt(target.ccass_5d);
+            cEl.className = `font-mono text-sm font-semibold mt-1 ${colorCls(target.ccass_5d)}`;
+            document.getElementById('snapStatus').textContent = target.flow_persistence || '數據不足';
+        }
+
+        window.addEventListener('DOMContentLoaded', async () => {
             initChart('daily');
             switchTable('daily');
             updateSimulatorUI();
+            try {
+                const res = await fetch('./data/fundflow_5_20_50.json', { cache: 'no-store' });
+                if (!res.ok) throw new Error(res.status);
+                renderSnapshot(await res.json());
+            } catch (_) {
+                renderSnapshot({ updated_at: FALLBACK_02382.updated_at, rows: [FALLBACK_02382] });
+            }
         });
     </script>
 </body>
