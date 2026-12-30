@@ -1,0 +1,40 @@
+name: Update 02382 Wyckoff & Fundflow Dashboard
+
+on:
+  schedule:
+    - cron: "15 9 * * 1-5"   # 17:15 HKT (UTC+8) 港股收盤後
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Download latest fundflow_5_20_50.json
+        run: |
+          mkdir -p data
+          curl -fsSL "https://raw.githubusercontent.com/gtong814/hk-fundflow-5-20-50-dashboard/main/data/fundflow_5_20_50.json" -o data/fundflow_5_20_50.json
+
+      - name: Rebuild normalized payload
+        run: |
+          python scripts/build_fundflow.py --input data/fundflow_5_20_50.json --output data/fundflow_5_20_50.json
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fundflow_5_20_50.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update fundflow_5_20_50.json with 3-state classification"
+            git push
+          fi
