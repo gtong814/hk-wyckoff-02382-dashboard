@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30 20:55 HKT (ccass:2026-12-29)",
-  "stale_price_count": 0,
+  "updated_at": "2026-12-30 21:26 HKT (ccass:2026-12-29)",
+  "stale_price_count": 1,
   "sectors_summary": [
     {
       "sector": "指數 ETF",
@@ -164,7 +164,7 @@
       "outflow_or_fade": 0,
       "reference_only_5d": 1,
       "insufficient_data": 0,
-      "stale_price_count": 0,
+      "stale_price_count": 1,
       "sum_ccass_5d": -333.44,
       "sum_north_5d": -109.96,
       "ccass_5d_valid_count": 1,
@@ -252,9 +252,9 @@
       "code": "02276",
       "name": "康耐特光學",
       "sector": "光學/科技",
-      "price": 34.5,
-      "price_stale": false,
-      "price_source": "yfinance",
+      "price": 34.02,
+      "price_stale": true,
+      "price_source": "stale_latest",
       "north_5d": -109.96,
       "north_20d": null,
       "north_50d": null,
