@@ -24,68 +24,80 @@
       background: var(--bg);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
-      padding: 20px;
+      padding: 18px;
     }
-    .wrap { max-width: 1280px; margin: 0 auto; }
+    .wrap { max-width: 1380px; margin: 0 auto; }
+
     .alert-banner {
       background: rgba(245, 158, 11, 0.11);
       border: 1px solid rgba(245, 158, 11, 0.55);
       border-left: 5px solid var(--amber);
       border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
       justify-content: space-between;
     }
-    .alert-title { font-weight: 700; color: #fcd34d; }
-    .alert-desc { font-size: 13px; color: var(--text); margin-top: 4px; }
+    .alert-title { font-weight: 700; color: #fcd34d; font-size: 14px; }
+    .alert-desc { font-size: 13px; color: var(--text); margin-top: 3px; }
+
     .score-card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 16px 18px;
-      margin-bottom: 16px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
+      flex-wrap: nowrap;
+      gap: 18px;
       align-items: center;
       justify-content: space-between;
     }
-    .score-main { flex: 1 1 540px; }
-    .score-label { font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+    @media (max-width: 768px) { .score-card { flex-wrap: wrap; } }
+    .score-main { min-width: 0; flex: 1; }
+    .score-label { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
     .score-verdict { font-size: 16px; font-weight: 700; color: #fde68a; }
-    .score-sub { font-size: 13px; color: var(--text); margin-top: 4px; line-height: 1.5; }
+    .score-sub { font-size: 13px; color: var(--text); margin-top: 3px; }
     .score-box {
-      min-width: 120px;
+      flex: 0 0 128px;
       text-align: center;
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 16px;
+      padding: 10px 14px;
     }
-    .score-num { font-size: 38px; font-weight: 800; line-height: 1.05; color: #fcd34d; }
+    .score-num { font-size: 36px; font-weight: 800; line-height: 1.05; color: #fcd34d; }
     .score-unit { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+      align-items: start;
+    }
+    @media (max-width: 1100px) { .main-grid { grid-template-columns: 1fr; } }
 
     .section-card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 16px;
+      padding: 16px;
     }
     .section-head {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    h1 { margin: 0; font-size: 20px; }
-    .sub { color: var(--muted); font-size: 13px; margin-top: 3px; }
+    h1 { margin: 0; font-size: 18px; }
+    .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+
     .seg-tabs {
       display: inline-flex;
       background: var(--panel-2);
@@ -99,7 +111,7 @@
       color: var(--muted);
       border: none;
       border-radius: 8px;
-      padding: 7px 12px;
+      padding: 6px 10px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
@@ -111,21 +123,21 @@
     }
 
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th, td {
-      padding: 12px 12px;
+      padding: 10px 10px;
       border-bottom: 1px solid var(--border);
       text-align: left;
       vertical-align: top;
-      line-height: 1.5;
+      line-height: 1.45;
     }
     th { color: var(--muted); font-weight: 600; background: rgba(24, 33, 51, 0.65); }
-    .stage-name { font-weight: 700; color: var(--text); white-space: nowrap; }
+    .stage-name { font-weight: 700; color: var(--text); }
     .zone-pill {
       display: inline-block;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       white-space: nowrap;
       border: 1px solid transparent;
@@ -135,13 +147,7 @@
     .zone-blue { color: #7dd3fc; background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.45); }
     .zone-green { color: #6ee7b7; background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.45); }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1.6fr 1fr;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-    @media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+    .right-stack { display: flex; flex-direction: column; gap: 14px; }
     .pill {
       display: inline-block;
       padding: 3px 10px;
@@ -157,8 +163,8 @@
     .pos { color: var(--up); font-weight: 600; }
     .neg { color: var(--down); font-weight: 600; }
     .warn { color: var(--amber); font-weight: 600; }
-    .sim-row { margin-bottom: 12px; }
-    .sim-row label { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+    .sim-row { margin-bottom: 10px; }
+    .sim-row label { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 4px; }
     input[type="range"] { width: 100%; }
   </style>
 </head>
@@ -186,62 +192,65 @@
       </div>
     </div>
 
-    <div class="section-card">
-      <div class="section-head">
-        <div>
-          <h1>威科夫（Wyckoff）結構階段拆解</h1>
-          <div id="stageSubtitle" class="sub">切換檢視週線大週期演變與日線關鍵價位帶</div>
-        </div>
-        <div class="seg-tabs" role="tablist" aria-label="週期切換">
-          <button id="tabDaily" class="seg-btn active" onclick="switchStageTab('D')">日線價位帶 (Phase C→D)</button>
-          <button id="tabWeekly" class="seg-btn" onclick="switchStageTab('W')">週線階段 (2021–2026)</button>
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th id="col1">結構階段 / 事件</th>
-              <th id="col2">對應價位帶 (HKD)</th>
-              <th id="col3">形態與量價特徵</th>
-              <th id="col4">威科夫意義</th>
-            </tr>
-          </thead>
-          <tbody id="stageTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="grid-2">
-      <div class="section-card" style="margin-bottom:0;">
+    <div class="main-grid">
+      <div class="section-card">
         <div class="section-head">
           <div>
-            <div style="font-weight:700;font-size:15px;">02382.HK 結構與關鍵價位參考</div>
-            <div class="sub">綠升紅跌港股配色｜標註 SOS 阻力與 Spring 防守線</div>
+            <h1>威科夫（Wyckoff）結構階段拆解</h1>
+            <div id="stageSubtitle" class="sub">切換檢視週線大週期演變與日線關鍵價位帶</div>
+          </div>
+          <div class="seg-tabs" role="tablist" aria-label="週期切換">
+            <button id="tabDaily" class="seg-btn active" onclick="switchStageTab('D')">日線價位帶 (Phase C→D)</button>
+            <button id="tabWeekly" class="seg-btn" onclick="switchStageTab('W')">週線階段 (2021–2026)</button>
           </div>
         </div>
-        <canvas id="priceChart" height="125"></canvas>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th id="col1">結構階段 / 事件</th>
+                <th id="col2">對應價位帶 (HKD)</th>
+                <th id="col3">形態與量價特徵</th>
+                <th id="col4">威科夫意義</th>
+              </tr>
+            </thead>
+            <tbody id="stageTableBody"></tbody>
+          </table>
+        </div>
       </div>
 
-      <div class="section-card" style="margin-bottom:0;">
-        <div style="font-weight:700;font-size:15px;margin-bottom:10px;">共振分數即時微調器</div>
-        <div class="sim-row">
-          <label><span>北水 5D/20D 淨流向</span><span id="vNorth">0</span></label>
-          <input id="sNorth" type="range" min="-100" max="100" value="0" oninput="syncScore()" />
+      <div class="right-stack">
+        <div class="section-card">
+          <div class="section-head">
+            <div>
+              <div style="font-weight:700;font-size:15px;">02382.HK 結構與關鍵價位參考</div>
+              <div class="sub">綠升紅跌港股配色｜SOS 73.1 / Spring 63.0</div>
+            </div>
+          </div>
+          <canvas id="priceChart" height="150"></canvas>
+          <div id="chartFallback" class="sub" style="display:none;">CDN 離線備援：現價 66.15，阻力 73.1，防守 63.0。</div>
         </div>
-        <div class="sim-row">
-          <label><span>CCASS 集中度變化</span><span id="vCcass">0</span></label>
-          <input id="sCcass" type="range" min="-100" max="100" value="0" oninput="syncScore()" />
+
+        <div class="section-card">
+          <div style="font-weight:700;font-size:15px;margin-bottom:10px;">共振分數即時微調器</div>
+          <div class="sim-row">
+            <label><span>北水 5D/20D 淨流向</span><span id="vNorth">0</span></label>
+            <input id="sNorth" type="range" min="-100" max="100" value="0" oninput="syncScore()" />
+          </div>
+          <div class="sim-row">
+            <label><span>CCASS 集中度變化</span><span id="vCcass">0</span></label>
+            <input id="sCcass" type="range" min="-100" max="100" value="0" oninput="syncScore()" />
+          </div>
+          <div class="sim-row">
+            <label><span>沽空壓力／回補動能</span><span id="vShort">0</span></label>
+            <input id="sShort" type="range" min="-100" max="100" value="0" oninput="syncScore()" />
+          </div>
+          <div id="simNote" class="sub" style="color:var(--text);">基準分：57（缺 20D/50D 與 02382 籌碼時建議維持中性）</div>
         </div>
-        <div class="sim-row">
-          <label><span>沽空壓力／回補動能</span><span id="vShort">0</span></label>
-          <input id="sShort" type="range" min="-100" max="100" value="0" oninput="syncScore()" />
-        </div>
-        <div id="simNote" class="sub" style="color:var(--text);">基準分：57（缺 20D/50D 與 02382 籌碼時建議維持中性）</div>
       </div>
     </div>
 
-    <div class="section-card" style="margin-top:16px;">
+    <div class="section-card">
       <div style="font-weight:700;font-size:15px;margin-bottom:10px;">同快照重點標的 5D 資金流對照</div>
       <div class="table-wrap">
         <table>
@@ -353,26 +362,31 @@
       });
     }
 
-    const ctx = document.getElementById("priceChart").getContext("2d");
-    const chart = new Chart(ctx, {
-      type: "line",
-      data: {
-        labels: ["T-6", "T-5", "T-4", "T-3", "T-2", "T-1", "最新"],
-        datasets: [
-          { label: "02382 價格", data: [64.2, 63.1, 65.0, 66.8, 67.1, 66.45, 66.15], borderColor: "#38bdf8", tension: 0.25 },
-          { label: "SOS 阻力 (73.1)", data: Array(7).fill(73.1), borderColor: "#10b981", borderDash: [6, 4], pointRadius: 0 },
-          { label: "Spring 防守 (63.0)", data: Array(7).fill(63.0), borderColor: "#f59e0b", borderDash: [6, 4], pointRadius: 0 }
-        ]
-      },
-      options: {
-        responsive: true,
-        plugins: { legend: { labels: { color: "#e6edf7" } } },
-        scales: {
-          x: { ticks: { color: "#94a3b8" }, grid: { color: "#1e293b" } },
-          y: { ticks: { color: "#94a3b8" }, grid: { color: "#1e293b" } }
+    let chart = null;
+    if (typeof Chart !== "undefined") {
+      const ctx = document.getElementById("priceChart").getContext("2d");
+      chart = new Chart(ctx, {
+        type: "line",
+        data: {
+          labels: ["T-6", "T-5", "T-4", "T-3", "T-2", "T-1", "最新"],
+          datasets: [
+            { label: "02382 價格", data: [64.2, 63.1, 65.0, 66.8, 67.1, 66.45, 66.15], borderColor: "#38bdf8", tension: 0.25 },
+            { label: "SOS 阻力 (73.1)", data: Array(7).fill(73.1), borderColor: "#10b981", borderDash: [6, 4], pointRadius: 0 },
+            { label: "Spring 防守 (63.0)", data: Array(7).fill(63.0), borderColor: "#f59e0b", borderDash: [6, 4], pointRadius: 0 }
+          ]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { labels: { color: "#e6edf7" } } },
+          scales: {
+            x: { ticks: { color: "#94a3b8" }, grid: { color: "#1e293b" } },
+            y: { ticks: { color: "#94a3b8" }, grid: { color: "#1e293b" } }
+          }
         }
-      }
-    });
+      });
+    } else {
+      document.getElementById("chartFallback").style.display = "block";
+    }
 
     function syncScore() {
       const n = Number(document.getElementById("sNorth").value);
@@ -401,9 +415,16 @@
     function renderFundflow(payload) {
       const rows = Array.isArray(payload.rows) ? payload.rows : [];
       const target = rows.find(r => String(r.code).padStart(5, "0") === "02382") || FALLBACK.rows[0];
+      const price = Number(target.price ?? 66.15);
       document.getElementById("alertTitle").textContent = `籌碼資料缺口警示（快照：${payload.updated_at || "未知"}）`;
       document.getElementById("alertDesc").innerHTML =
-        `<strong>02382 舜宇光學科技</strong>（板塊：${target.sector || "感測器"}，現價 ${Number(target.price ?? 66.15).toFixed(2)}）目前 <code>north_5d</code>、<code>ccass_5d</code> 與 20D/50D 皆為 <code>null</code>（${target.flow_persistence || "數據不足"}）。`;
+        `<strong>02382 舜宇光學科技</strong>（板塊：${target.sector || "感測器"}，現價 ${price.toFixed(2)}）目前 <code>north_5d</code>、<code>ccass_5d</code> 與 20D/50D 皆為 <code>null</code>（${target.flow_persistence || "數據不足"}）。`;
+
+      if (chart) {
+        const d = chart.data.datasets[0].data;
+        d[d.length - 1] = price;
+        chart.update();
+      }
 
       const focus = ["02382", "00700", "09880", "09988", "09660", "02276"];
       const list = focus.map(c => rows.find(r => String(r.code).padStart(5, "0") === c)).filter(Boolean);
@@ -444,4 +465,3 @@
   </script>
 </body>
 </html>
-
